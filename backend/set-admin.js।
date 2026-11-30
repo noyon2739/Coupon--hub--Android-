@@ -1,0 +1,12 @@
+// One-time/operator script. Run only on a trusted machine with Firebase Admin credentials.
+// Usage: node set-admin.js admin@example.com
+const admin = require('firebase-admin');
+admin.initializeApp({ credential: admin.credential.applicationDefault() });
+(async () => {
+  const email = process.argv[2];
+  if (!email) throw new Error('Usage: node set-admin.js admin@example.com');
+  const user = await admin.auth().getUserByEmail(email);
+  await admin.auth().setCustomUserClaims(user.uid, { ...(user.customClaims || {}), admin: true });
+  console.log(`Granted admin role to ${email} (${user.uid}). Sign out/in or refresh ID token.`);
+  process.exit(0);
+})().catch(e => { console.error(e.message); process.exit(1); });
