@@ -319,12 +319,12 @@ app.get("/api/app-config", async (_req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({
-      error: "Could not load app config",
-    });
-  }
-});
+  console.error("App config error:", error);
 
+  res.status(500).json({
+    error: "Could not load app config",
+  });
+  }
 // Admin authentication
 async function requireAdmin(req, res, next) {
   try {
