@@ -318,12 +318,12 @@ app.get("/api/app-config", async (_req, res) => {
       announcement: String(d.announcement || ""),
     });
 
-  } catch (error) {
-  console.error("App config error:", error);
+} catch (error) {
+    console.error("App config error:", error);
 
-  res.status(500).json({
-    error: "Could not load app config",
-  });
+    res.status(500).json({
+      error: "Could not load app config",
+    });
   }
 });
 // Admin authentication
