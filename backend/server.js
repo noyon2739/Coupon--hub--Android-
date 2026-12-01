@@ -81,11 +81,12 @@ async function requireUser(req, res, next) {
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      error: "Invalid or expired authentication token",
-    });
+  console.error("App config error:", error);
+
+  res.status(500).json({
+    error: "Could not load app config",
+  });
   }
-}
 // Home route
 app.get("/", (_req, res) => {
   res.status(200).json({
@@ -103,11 +104,6 @@ app.get("/health", (_req, res) => {
     status: "healthy"
   });
 });
-// Health check
-app.get("/health", (_req, res) => {
-  res.json({ ok: true });
-});
-
 // Google Play coin purchase verification
 app.post(
   "/api/coins/verify-play-purchase",
