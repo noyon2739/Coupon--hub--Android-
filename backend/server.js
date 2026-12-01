@@ -325,6 +325,7 @@ app.get("/api/app-config", async (_req, res) => {
     error: "Could not load app config",
   });
   }
+});
 // Admin authentication
 async function requireAdmin(req, res, next) {
   try {
