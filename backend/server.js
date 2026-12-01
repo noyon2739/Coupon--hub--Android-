@@ -80,13 +80,15 @@ async function requireUser(req, res, next) {
     }
 
     next();
-  } catch (error) {
-  console.error("App config error:", error);
 
-  res.status(500).json({
-    error: "Could not load app config",
-  });
+  } catch (error) {
+    console.error("User authentication error:", error);
+
+    return res.status(401).json({
+      error: "Invalid or expired authentication token",
+    });
   }
+}
 // Home route
 app.get("/", (_req, res) => {
   res.status(200).json({
