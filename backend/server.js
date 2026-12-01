@@ -86,7 +86,23 @@ async function requireUser(req, res, next) {
     });
   }
 }
+// Home route
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "CouponHub Backend is running successfully!",
+    service: "CouponHub Billing API",
+    status: "Online"
+  });
+});
 
+// Health check
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    ok: true,
+    status: "healthy"
+  });
+});
 // Health check
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
